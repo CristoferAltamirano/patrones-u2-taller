@@ -13,14 +13,25 @@
 	<template data-th-remove="all">
 		<ul 
 			data-th-if="${!#lists.isEmpty(submenu)}"
-			data-th-fragment="submenu(id, submenu)" 
-			class="dropdown-menu dropdown-submenu"
+			data-th-fragment="submenu(submenu, nivel)" 
+			class="dropdown-menu"
+			data-th-classappend="${nivel > 0} ? ' dropdown-submenu' : ''"
 		>
-			<li data-th-each="obj, s : ${submenu}" >
-				<a class="dropdown-item" data-th-href="@{${obj.enlace}}" href="#" data-th-text="${obj.texto}">
+			<li
+				class="dropdown-submenu-item"
+				data-th-classappend="${obj.tieneHijos()} ? ' has-children' : ''"
+				data-th-each="obj, s : ${submenu}"
+			>
+				<a
+					class="dropdown-item"
+					data-th-classappend="${obj.tieneHijos()} ? ' has-children' : ''"
+					data-th-href="@{${obj.enlace}}"
+					href="#"
+					data-th-text="${obj.texto}"
+				>
 					Subitem
 				</a>
-				<ul data-th-if="${obj.tieneHijos()}" data-th-replace="~{ ::submenu( ${obj.slug}, ${obj.hijos} ) }"></ul>
+				<ul data-th-if="${obj.tieneHijos()}" data-th-replace="~{ ::submenu( ${obj.hijos}, ${nivel + 1} ) }"></ul>
 			</li>			
 		</ul>
 	</template>
@@ -43,6 +54,7 @@
 							data-mdb-dropdown-init=""
 							class="nav-link dropdown-toggle"							
 							role="button"
+							data-bs-toggle="dropdown"
 							data-mdb-toggle="dropdown"
 							aria-expanded="false"							
 							data-th-text="${item.texto}" 
@@ -50,7 +62,7 @@
 							Enlace
 						</a>
 						
-						<ul data-th-if="${item.tieneHijos()}" data-th-replace="~{ ::submenu( ${item.slug}, ${item.hijos} ) }"></ul>
+						<ul data-th-if="${item.tieneHijos()}" data-th-replace="~{ ::submenu( ${item.hijos}, 0 ) }"></ul>
 						
 						<a data-th-if="${!item.tieneHijos()}"
 							class="nav-link"							 
@@ -79,11 +91,10 @@
 					</li>
 				</ul>
 				
-				<!-- USUARIO Y CARRO -->
-				<form class="d-flex" >
+				<form class="d-flex" data-th-object="${#authentication.principal.cliente}">
 					<span class="d-flex align-items-center pe-3">
-						Bienvenido XXXXX						
-						<a class="ms-2" data-th-href="@{/logout}" data-sec-authorize="isAuthenticated()">(Salir)</a>						
+						Bienvenido [[*{nombre}]]
+						<a class="ms-2" data-th-href="@{/logout}" data-sec-authorize="isAuthenticated()">(Salir)</a>
 						<a class="ms-2" data-th-href="@{/ingresar}" data-sec-authorize="!isAuthenticated()">(Ingresar)</a>
 					</span>
 					<a data-th-href="@{/carrito}" class="btn btn-outline-dark" type="submit">
@@ -92,7 +103,6 @@
 						<span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
 					</a>
 				</form>
-				<!-- END USUARIO Y CARRO-->
 				
 			</div>
 		</div>

@@ -1,5 +1,6 @@
 package cl.patrones.taller.u2.catalogo.repository;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,5 +12,7 @@ public interface ClasificacionRepository extends ListCrudRepository<Clasificacio
 
 	Optional<Clasificacion> findFirstBySku(String sku);
 	List<Clasificacion> findByCategoriaId(Long id);
+	List<Clasificacion> findByCategoriaIdIn(Collection<Long> ids);
+	List<Clasificacion> findBySkuIn(Collection<String> skus);
 	
 }

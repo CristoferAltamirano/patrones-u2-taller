@@ -16,15 +16,20 @@ import cl.patrones.taller.u2.tienda.adapter.UsuarioAnonimo;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity httpSecurity, UsuarioAnonimo usuarioAnonimo) throws Exception {
 		httpSecurity
 			.authorizeHttpRequests(authz -> authz.anyRequest().permitAll() )
 			.formLogin(form -> form.loginPage("/ingresar").loginProcessingUrl("/ingresar").permitAll())
 			.logout(logout -> logout.logoutRequestMatcher(new AntPathRequestMatcher("/logout", "GET")).permitAll())
-			//.anonymous(anonymous -> anonymous.principal( new UsuarioAnonimo() ))			
+			.anonymous(anonymous -> anonymous.principal(usuarioAnonimo))
 		;
 		return httpSecurity.build();
 	}
+
+    @Bean
+    UsuarioAnonimo usuarioAnonimo() {
+    	return new UsuarioAnonimo();
+    }
 
     @Bean
     PasswordEncoder passwordEncoder() {

@@ -9,4 +9,5 @@ public interface CategoriaService {
 
 	public List<Categoria> getCategorias();
 	public Optional<Categoria> getCategoriaPorId(Long id);
+	public List<Categoria> getCategoriaYDescendientes(Long id);
 }
